@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Movie App
 
-## Getting Started
+A web application for searching and discovering movies, TV series
+and episodes using the OMDb API. Users can explore movie details
+and manage their personal list of favourites.
 
-First, run the development server:
+## Features
+
+- Search movies by title.
+- Filter results by release year and production type.
+- Paginated search results.
+- Detailed movie information, including plot, cast and ratings.
+- Add and remove favourite movies.
+- Persistent favourites using LocalStorage.
+- Search parameters stored in the URL.
+- Input validation and error handling.
+- Fallback for unavailable movie posters.
+- Responsive layout and basic accessibility support.
+- Dynamic metadata for movie details pages.
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- CSS Modules
+- React Context API
+- LocalStorage
+- OMDb API
+- Vitest
+- ESLint
+
+## Prerequisites
+
+The application was developed and tested using:
+
+- Node.js 22.24.0 (22.x LTS)
+- npm 10.9.9
+
+An OMDb API key is required to use the application.
+
+You can obtain one at https://www.omdbapi.com/.
+
+## Installation
+
+Install the project dependencies:
+
+```bash
+npm ci
+```
+
+## Environment Variables
+
+Create a `.env.local` file in the root directory of the project
+using `.env.example` as a template.
+
+```dotenv
+OMDB_API_KEY=your_api_key
+OMDB_API_URL=https://www.omdbapi.com/
+```
+
+Replace `your_api_key` with your own OMDb API key.
+
+API requests are handled on the server side.
+
+## Running the Application
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Testing
 
-To learn more about Next.js, take a look at the following resources:
+Run unit tests:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm test
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run tests in watch mode:
 
-## Deploy on Vercel
+```bash
+npm run test:watch
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Generate a test coverage report:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run test:coverage
+```
+
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── components/     # Reusable React components
+│   ├── favourites/     # Favourites page
+│   ├── movie/[id]/     # Movie details page
+│   ├── globals.css     # Global styles
+│   ├── layout.tsx      # Root layout
+│   └── page.tsx        # Search page
+├── services/           # OMDb API integration
+├── types/              # TypeScript type definitions
+└── utils/              # Validation and utility functions
+```
+
+## Known Limitations
+
+- Favourites are stored locally in the user's browser and are
+  not synchronized across devices.
+- Search results and movie details depend on the availability
+  and data provided by the OMDb API.
+- Some external movie posters may be unavailable.
+  The application displays a fallback message in such cases.
+- Search pagination is limited to 100 pages.

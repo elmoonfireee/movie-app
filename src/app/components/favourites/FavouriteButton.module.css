@@ -1,0 +1,29 @@
+.button {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--spacing-sm) var(--spacing-md);
+
+    background-color: transparent;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    transition: background-color 150ms ease,
+        color 150ms ease;
+}
+
+.button:hover {
+    background-color: var(--color-background);
+}
+
+.button[data-favourite="true"] {
+    background-color: var(--color-accent-strong);
+    color: #ffffff;
+}
+
+.button[data-favourite="true"]:hover {
+    background-color: #4338ca;
+}

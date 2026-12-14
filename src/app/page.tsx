@@ -1,69 +1,115 @@
-import Image from "next/image";
+import SearchForm from "./components/search/SearchForm";
+import { TitleValidation, YearValidation, TypeValidation, PageParser } from "../utils/validation";
+import searchMovies from "../services/omdb";
+import MovieList from "./components/movies/MovieList";
+import PagePagination from "./components/search/Pagination";
+import type { OmdbSearchResponse } from "@/types/movie";
 import styles from "./page.module.css";
 
-export default function Home() {
+export default async function Home({ searchParams }: PageProps<"/">) {
+
+  const params = await searchParams;
+
+  const title = params.movie_title;
+  const year = params.movie_year;
+  const type = params.production_type;
+  const page = params.page;
+
+  // Validate the title parameter
+  const { isValid: isTitleValid, value: validatedTitle, errorMessage: titleError } = TitleValidation(title);
+
+  // Validate the year parameter
+  const { isValid: isYearValid, value: validatedYear, errorMessage: yearError } = YearValidation(year);
+
+  // Validate the type parameter
+  const { isValid: isTypeValid, value: validatedType, errorMessage: typeError } = TypeValidation(type);
+
+  // Validate the page number
+  const validatedPage = PageParser(page)
+
+  const isSearchValid = isTitleValid && isYearValid && isTypeValid;
+  const hasSearchParams = title !== undefined || year !== undefined || type !== undefined;
+
+  let data: OmdbSearchResponse | null = null;
+  let apiError: string | null = null;
+  if (isSearchValid && hasSearchParams) {
+    try {
+      data = await (searchMovies({ title: validatedTitle ?? "", year: validatedYear ?? "", type: validatedType ?? "", page: validatedPage }))
+    }
+    catch (error) {
+      apiError = error instanceof Error ? error.message : "Unknown error occurred";
+    }
+  }
+
+  const totalPages = data?.Response === "True"
+    ? Math.min(Math.ceil(Number(data.totalResults) / 10), 100)
+    : 0;
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.page}>
+
+      <header className={styles.intro}>
+        <h1 className={styles.title}>
+          Discover and explore movies
+        </h1>
+
+        <p className={styles.subtitle}>
+          Search movies, TV series and episodes,
+          and save your favourites.
+        </p>
+      </header>
+
+      <SearchForm
+        title={validatedTitle ?? ""}
+        year={validatedYear ?? ""}
+        type={validatedType ?? ""}
+      />
+
+      {!hasSearchParams && (
+        <p className={styles.message}>
+          Please enter a movie title to search.
+        </p>
+      )}
+
+      {data?.Response === "True" && data.Search.length > 0 && (
+        <>
+          <MovieList movies={data.Search} />
+
+          <PagePagination
+            currentPage={validatedPage}
+            totalPages={totalPages}
+            title={validatedTitle ?? ""}
+            year={validatedYear ?? ""}
+            type={validatedType ?? ""}
+          />
+        </>
+      )}
+      {data?.Response === "True" && data.Search.length === 0 && (
+        <p className={styles.message}>
+          No movies found.
+        </p>
+      )}
+
+      {data?.Response === "False" && (
+        <p className={styles.message}>
+          {data.Error}
+        </p>
+      )}
+
+      {apiError && (
+        <p className={styles.error}>
+          Unable to load movies. Please try again.
+        </p>
+      )}
+
+      {hasSearchParams && !isSearchValid && (
+        <div className={styles.error}>
+          {!isTitleValid && <p>{titleError}</p>}
+          {!isYearValid && <p>{yearError}</p>}
+          {!isTypeValid && <p>{typeError}</p>}
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      )}
+
+    </main>
   );
 }

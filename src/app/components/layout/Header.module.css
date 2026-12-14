@@ -1,0 +1,41 @@
+.header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.container {
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding: var(--spacing-md);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.navList {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    list-style: none;
+}
+
+.navList a {
+    text-decoration: none;
+    color: var(--color-text-muted);
+}
+
+.navList a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+}

@@ -1,0 +1,14 @@
+.error {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 0 var(--spacing-lg) 0;
+    padding: var(--spacing-md);
+
+    background-color: var(--color-surface);
+    border: 1px solid #f87171;
+    border-radius: var(--radius-md);
+
+    color: #fca5a5;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
