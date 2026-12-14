@@ -20,7 +20,7 @@ export type Rating = {
    OMDb Error Response
 ======================================== */
 
-export type OmdbSearchError = {
+export type OmdbError = {
     Response: "False";
     Error: string;
 };
@@ -37,7 +37,7 @@ export type OmdbSearchSuccess = {
 
 export type OmdbSearchResponse =
     | OmdbSearchSuccess
-    | OmdbSearchError;
+    | OmdbError;
 
 /* ========================================
    OMDb Movie Details Response
@@ -56,4 +56,4 @@ export type OmdbMovieDetailsSuccess = Movie & {
 
 export type OmdbMovieDetailsResponse =
     | OmdbMovieDetailsSuccess
-    | OmdbSearchError;
+    | OmdbError;

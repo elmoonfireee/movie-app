@@ -4,7 +4,7 @@ import type {
     Rating,
     OmdbSearchSuccess,
     OmdbMovieDetailsSuccess,
-    OmdbSearchError,
+    OmdbError,
 } from "@/types/movie";
 
 // ========================================
@@ -255,7 +255,7 @@ export function isOmdbMovieDetailsSuccess(
 
 export function isOmdbError(
     value: unknown
-): value is OmdbSearchError {
+): value is OmdbError {
     return (
         isOmdbResponse(value) &&
         value.Response === "False" &&
